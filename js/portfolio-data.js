@@ -30,7 +30,7 @@ window.PORTFOLIO_CONFIG = {
     duration: "01:42",
     defaultAspect: "16:9",
     videoSrc: null, // Replace with: "assets/videos/showreel.mp4"
-    tools: ["Premiere Pro", "CapCut", "Veo", "Lyria", "Nano Banana", "Gemini"],
+    tools: ["CapCut", "Canva", "Veo", "Lyria", "Nano Banana", "Gemini"],
     palette: { primary: "#E5A93C", secondary: "#2DD4BF", accent: "#F5F2EB" },
     breakdown: {
       concept: "A two-minute kinetic anthology bridging handheld campus energy, award-winning photographic framing, and generative AI cinema.",
@@ -69,7 +69,7 @@ window.PORTFOLIO_CONFIG = {
       role: "Junior Video Editor & Executive · Woxsen University",
       description:
         "Produced high-energy weekly and monthly campus event recaps, Instagram Reels, and promotional edits—mastering fast-turnaround shooting, hook-first pacing, and vertical storytelling.",
-      highlights: ["Weekly Event Recaps", "Instagram Reels", "CapCut & Premiere Pro", "Hook-First Pacing"]
+      highlights: ["Weekly Event Recaps", "Instagram Reels", "CapCut & Canva", "Hook-First Pacing"]
     },
     {
       id: "chapter-2",
@@ -113,7 +113,7 @@ window.PORTFOLIO_CONFIG = {
       duration: "00:18",
       defaultAspect: "9:16",
       videoSrc: "assets/videos/video-01.mp4",
-      tools: ["Premiere Pro", "CapCut"],
+      tools: ["CapCut", "Canva"],
       palette: { primary: "#F97316", secondary: "#E5A93C", accent: "#F5F2EB" },
       previewStyle: "kinetic-bars",
       breakdown: {
@@ -131,7 +131,7 @@ window.PORTFOLIO_CONFIG = {
       duration: "00:19",
       defaultAspect: "9:16",
       videoSrc: "assets/videos/video-02.mp4",
-      tools: ["CapCut", "Premiere Pro"],
+      tools: ["CapCut", "Canva"],
       palette: { primary: "#E5A93C", secondary: "#3B82F6", accent: "#F5F2EB" },
       previewStyle: "aperture-film",
       breakdown: {
@@ -149,7 +149,7 @@ window.PORTFOLIO_CONFIG = {
       duration: "00:25",
       defaultAspect: "9:16",
       videoSrc: "assets/videos/video-03.mp4",
-      tools: ["CapCut", "Premiere Pro"],
+      tools: ["CapCut", "Canva"],
       palette: { primary: "#2DD4BF", secondary: "#E5A93C", accent: "#F5F2EB" },
       previewStyle: "kinetic-bars",
       breakdown: {
@@ -167,7 +167,7 @@ window.PORTFOLIO_CONFIG = {
       duration: "00:13",
       defaultAspect: "9:16",
       videoSrc: "assets/videos/video-04.mp4",
-      tools: ["Premiere Pro", "CapCut", "Gemini"],
+      tools: ["CapCut", "Canva", "Gemini"],
       palette: { primary: "#2DD4BF", secondary: "#E5A93C", accent: "#F5F2EB" },
       previewStyle: "split-prism",
       breakdown: {
@@ -185,7 +185,7 @@ window.PORTFOLIO_CONFIG = {
       duration: "00:15",
       defaultAspect: "9:16",
       videoSrc: "assets/videos/video-05.mp4",
-      tools: ["CapCut", "Premiere Pro"],
+      tools: ["CapCut", "Canva"],
       palette: { primary: "#EF4444", secondary: "#E5A93C", accent: "#F5F2EB" },
       previewStyle: "kinetic-bars",
       breakdown: {
@@ -202,7 +202,7 @@ window.PORTFOLIO_CONFIG = {
       badge: "Edit · Grade · Sound",
       description:
         "Precision timeline storytelling built for retention and emotional cadence—from rapid event recaps to narrative brand edits.",
-      tools: ["Premiere Pro", "CapCut", "Speed Ramping", "Sound Design", "Lumetri Color"]
+      tools: ["CapCut", "Canva", "Speed Ramping", "Sound Design", "Lumetri Color"]
     },
     {
       title: "Photography & Framing",
@@ -242,7 +242,7 @@ window.PORTFOLIO_CONFIG = {
     {
       step: "03",
       name: "Rhythm, Pacing & Cut",
-      tag: "Premiere Pro + CapCut",
+      tag: "CapCut + Canva",
       title: "Beat-Locked Montage & Retention Arc",
       description:
         "Shots are sculpted around percussive transients, J/L audio bridges, and intentional breathing room—formatted natively for both 9:16 social velocity and 16:9 widescreen immersion.",
