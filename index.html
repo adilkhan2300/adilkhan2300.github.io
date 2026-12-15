@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adil Khan — Video Creator, Editor &amp; Generative AI Visualist</title>
+  <meta name="description" content="Personal portfolio of Adil Khan — Video Creator, Visual Storyteller, and Generative AI Creative Director based in Hyderabad, India." />
+  <meta name="theme-color" content="#0B0B0D" />
+
+  <!-- Editorial Serif, Geometric Sans & Technical Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Film Grain & Atmospheric Cinema Lighting -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="cinema-ambient" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="Adil Khan Home">
+        <span class="brand-monogram">AK</span>
+        <span class="brand-text">
+          <span class="brand-name">Adil Khan</span>
+          <span class="brand-meta">HYD · LENS · AI</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#journey">Journey</a>
+        <a href="#work">Selected Work</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#contact">Collaborate</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-reel-mini" id="header-showreel-btn">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <span>Showreel</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button type="button" class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+    <a href="#journey">01 · The Creator Journey</a>
+    <a href="#work">02 · Featured Work</a>
+    <a href="#toolkit">03 · Creator Toolkit</a>
+    <a href="#contact">04 · Contact &amp; Collaborate</a>
+  </div>
+
+  <main id="top">
+    <!-- ================================================================
+         HERO SECTION
+         ================================================================ -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-backdrop" aria-hidden="true">
+        <canvas class="hero-canvas" id="hero-canvas"></canvas>
+        <video class="hero-video" id="hero-video" autoplay muted loop playsinline hidden></video>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container">
+        <div class="viewfinder-frame reveal is-visible">
+          <span class="vf-corner vf-corner--tl" aria-hidden="true"></span>
+          <span class="vf-corner vf-corner--tr" aria-hidden="true"></span>
+          <span class="vf-corner vf-corner--bl" aria-hidden="true"></span>
+          <span class="vf-corner vf-corner--br" aria-hidden="true"></span>
+
+          <div class="hero-top-telemetry">
+            <span class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Director's Cut · Portfolio 2026</span>
+            </span>
+            <div class="hero-telemetry-right">
+              <span id="hero-timecode">REC · 00:00:00:00</span>
+              <span>24 FPS · 4K</span>
+            </div>
+          </div>
+
+          <div class="hero-grid">
+            <div class="hero-copy-col">
+              <h1 class="hero-headline">
+                Crafting Stories Through <em>Lens, Rhythm &amp; AI.</em>
+              </h1>
+
+              <p class="hero-subheadline">
+                <strong>Adil Khan</strong> — Video Creator, Editor &amp; Generative AI Visualist | Hyderabad, India.
+              </p>
+
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn-primary" id="watch-showreel-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="6,4 20,12 6,20" />
+                  </svg>
+                  <span>Watch Showreel</span>
+                </button>
+                <a href="#journey" class="btn btn-secondary">
+                  <span>Explore Journey</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 5v14M5 12l7 7 7-7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-visual-col">
+              <div class="hero-portrait-card">
+                <video
+                  class="hero-portrait-video"
+                  id="hero-visual-video"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                ></video>
+                <div class="hero-portrait-overlay">
+                  <span class="work-badge">
+                    <span class="play-indicator" style="background: var(--accent-teal); box-shadow: 0 0 8px var(--accent-teal);"></span>
+                    <span>SIGNATURE VISUAL · VEO</span>
+                  </span>
+                  <span class="work-badge">SILENT LOOP</span>
+                </div>
+              </div>
+
+              <div class="soundtrack-card">
+                <div class="soundtrack-head">
+                  <div class="soundtrack-title-wrap">
+                    <span class="eyebrow-dot" aria-hidden="true"></span>
+                    <span class="soundtrack-label" id="soundtrack-label">
+                      BGM · <strong>Harleys in Hawaii</strong> — Katy Perry
+                    </span>
+                  </div>
+                  <div class="soundtrack-actions">
+                    <button type="button" class="soundtrack-mini-btn" id="local-audio-toggle" hidden>Play Audio</button>
+                    <label class="soundtrack-mini-btn" title="Optional: load local MP3/M4A file">
+                      <input type="file" id="local-audio-input" accept="audio/*" hidden />
+                      <span>+ MP3</span>
+                    </label>
+                  </div>
+                </div>
+                <iframe
+                  id="soundtrack-spotify"
+                  class="soundtrack-spotify"
+                  title="Harleys in Hawaii — Katy Perry on Spotify"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"
+                ></iframe>
+                <audio id="hero-bgm-audio" loop hidden></audio>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-bottom-bar">
+            <div class="social-strip" id="hero-socials" aria-label="Social Media Links"></div>
+
+            <div class="hero-metrics">
+              <span><strong>1st Prize</strong> · Woxsen Photo</span>
+              <span><strong>145+</strong> · Build Night Lead</span>
+              <span><strong>Gemini</strong> · Ambassador</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         THE CREATOR JOURNEY (INTERACTIVE HORIZONTAL TIMELINE)
+         ================================================================ -->
+    <section class="section section-border" id="journey" aria-labelledby="journey-heading">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Evolution · 04 Chapters</span>
+            </span>
+            <h2 class="section-title" id="journey-heading">
+              The Creator <em>Journey</em>
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            Scrub across the timeline to trace my progression from campus short-form edits and 500px visual framing to flagship summits and multi-modal Generative AI direction.
+          </p>
+        </div>
+
+        <div class="journey-controls reveal">
+          <div class="journey-chapters-nav">
+            <div class="chapter-pills" id="chapter-pills" role="tablist" aria-label="Journey Chapters"></div>
+            <div class="timeline-arrows">
+              <button type="button" class="arrow-btn" id="timeline-prev" aria-label="Previous chapter">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <button type="button" class="arrow-btn" id="timeline-next" aria-label="Next chapter">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="scrubber-wrap">
+            <label for="timeline-scrubber" class="scrubber-label" id="scrubber-readout">CH 01 / 04</label>
+            <div class="scrubber-input-box">
+              <div class="scrubber-ticks" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span>
+              </div>
+              <input
+                type="range"
+                id="timeline-scrubber"
+                class="timeline-scrubber"
+                min="0"
+                max="100"
+                value="0"
+                aria-label="Scrub timeline horizontally"
+              />
+            </div>
+            <span class="scrubber-label">SCRUB →</span>
+          </div>
+        </div>
+
+        <div class="timeline-track reveal" id="timeline-track" tabindex="0" aria-label="Creator Journey Chapters"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         FEATURED WORK GRID
+         ================================================================ -->
+    <section class="section section-border" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">
+              <span class="eyebrow-dot eyebrow-dot--teal" aria-hidden="true"></span>
+              <span>Selected Reels &amp; Visuals</span>
+            </span>
+            <h2 class="section-title" id="work-heading">
+              Featured <em>Work</em>
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            Hover over any frame for a live motion preview, toggle between 9:16 vertical Reels and 16:9 widescreen cinema framing, or open any card for full director's notes.
+          </p>
+        </div>
+
+        <div class="work-toolbar reveal">
+          <div class="filter-tabs" id="work-filters" role="tablist" aria-label="Filter featured work">
+            <button type="button" class="filter-btn is-active" data-filter="all" id="filter-all-btn">All Works</button>
+            <button type="button" class="filter-btn" data-filter="reels">Reels &amp; Event Edits</button>
+            <button type="button" class="filter-btn" data-filter="ai">AI Video &amp; Visuals</button>
+            <button type="button" class="filter-btn" data-filter="photography">Photography</button>
+          </div>
+
+          <div class="aspect-global-control" id="global-aspect-toggle" role="group" aria-label="Global aspect ratio switch">
+            <span class="aspect-global-label">Ratio</span>
+            <button type="button" class="aspect-global-btn is-active" data-global-aspect="native">Native</button>
+            <button type="button" class="aspect-global-btn" data-global-aspect="9:16">9:16</button>
+            <button type="button" class="aspect-global-btn" data-global-aspect="16:9">16:9</button>
+          </div>
+        </div>
+
+        <div class="work-grid reveal" id="work-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CREATOR TOOLKIT & WORKFLOW
+         ================================================================ -->
+    <section class="section section-border" id="toolkit" aria-labelledby="toolkit-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Hybrid Production Stack</span>
+          </span>
+          <h2 class="section-title" id="toolkit-heading">
+            Creator Toolkit &amp; <em>Workflow</em>
+          </h2>
+          <p class="section-subtitle">
+            A unified creative engine pairing tactile camera composition and rhythmic editing with next-generation generative video, audio, and storyboarding models.
+          </p>
+        </div>
+
+        <div class="toolkit-layout reveal">
+          <div class="toolkit-pillars" id="toolkit-pillars"></div>
+
+          <div class="pipeline-panel">
+            <div class="pipeline-header">
+              <span class="eyebrow">
+                <span class="eyebrow-dot eyebrow-dot--teal" aria-hidden="true"></span>
+                <span>End-to-End Pipeline</span>
+              </span>
+              <span class="tag-chip tag-chip--teal">Interactive Flow</span>
+            </div>
+
+            <div class="pipeline-steps" id="pipeline-steps"></div>
+
+            <div class="pipeline-detail-box" aria-live="polite">
+              <h3 class="pipeline-detail-title" id="pipeline-detail-title"></h3>
+              <p class="pipeline-detail-text" id="pipeline-detail-text"></p>
+              <div class="pipeline-output-mono" id="pipeline-detail-output"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CONTACT & COLLABORATION FOOTER
+         ================================================================ -->
+    <footer class="section section-border" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-grid reveal">
+          <div class="contact-info-box">
+            <div>
+              <span class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span>Bookings &amp; Commissions</span>
+              </span>
+              <h2 class="section-title" id="contact-heading" style="margin-top: 0.75rem;">
+                Let's Direct Your Next <em>Frame</em>
+              </h2>
+            </div>
+
+            <p class="section-subtitle">
+              Available for brand reels, flagship event aftermovies, campus or creative workshops, and generative AI video campaigns—based in Hyderabad, collaborating globally.
+            </p>
+
+            <div class="direct-email-card">
+              <div>
+                <div class="direct-email-label">Direct Email</div>
+                <a href="mailto:adil23092003@gmail.com" class="direct-email-link">adil23092003@gmail.com</a>
+              </div>
+              <button type="button" class="copy-btn" id="copy-email-btn">Copy Email</button>
+            </div>
+
+            <div>
+              <div class="direct-email-label" style="margin-bottom: 0.65rem;">Connect Across Platforms</div>
+              <div class="social-strip" id="footer-socials"></div>
+            </div>
+          </div>
+
+          <form class="collab-form" id="collab-form" novalidate>
+            <div class="field-group">
+              <span class="field-label">Project Category</span>
+              <div class="scope-chips" id="scope-chips" role="group" aria-label="Project category">
+                <button type="button" class="scope-chip is-selected" data-scope="Brand Reels">Brand Reels</button>
+                <button type="button" class="scope-chip" data-scope="Event Aftermovies">Event Aftermovies</button>
+                <button type="button" class="scope-chip" data-scope="AI Video Campaigns">AI Video Campaigns</button>
+                <button type="button" class="scope-chip" data-scope="Photography & Direction">Photography &amp; Direction</button>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="collab-name">Your Name</label>
+                <input type="text" id="collab-name" class="input-control" placeholder="e.g. Rohan Verma" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="collab-email">Email Address</label>
+                <input type="email" id="collab-email" class="input-control" placeholder="you@brand.com" required />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="collab-brief">Project Brief &amp; Timeline</label>
+              <textarea id="collab-brief" class="input-control" placeholder="Tell me about the story, deliverables (9:16 / 16:9), target dates, or AI concept..." required></textarea>
+            </div>
+
+            <div class="form-footer">
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              <button type="submit" class="btn btn-primary">
+                <span>Send Collaboration Brief</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Adil Khan · Video Creator, Editor &amp; Generative AI Visualist</span>
+          <span>Hyderabad, India · Crafted with Lens, Rhythm &amp; AI</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================================================================
+       THEATER / SHOWREEL MODAL
+       ================================================================== -->
+  <div class="modal-backdrop" id="theater-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <div>
+          <span class="work-category" id="modal-category"></span>
+          <h3 class="work-title" id="modal-title" style="margin-top: 0.25rem;"></h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close Theater">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-stage" id="modal-stage" data-aspect="16:9">
+        <canvas class="modal-canvas" id="modal-canvas"></canvas>
+        <video class="modal-video" id="modal-video" controls playsinline hidden></video>
+        <iframe
+          class="modal-embed"
+          id="modal-embed"
+          title="Instagram Reel Player"
+          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+          allowfullscreen
+          hidden
+        ></iframe>
+      </div>
+
+      <div class="modal-controls-bar">
+        <div class="work-tools" id="modal-tools"></div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;">
+          <div class="aspect-toggle-pill" id="modal-aspect-toggle" role="group" aria-label="Theater aspect ratio">
+            <button type="button" class="aspect-btn" data-modal-aspect="9:16">9:16</button>
+            <button type="button" class="aspect-btn is-active" data-modal-aspect="16:9">16:9</button>
+          </div>
+
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="modal-drop-hint"
+            id="modal-ig-link"
+            hidden
+          >
+            <span>Open on Instagram ↗</span>
+          </a>
+
+          <label class="modal-drop-hint" title="Preview one of your own .mp4/.webm files right now">
+            <input type="file" id="local-video-input" accept="video/*" hidden />
+            <span>+ Load Local Video to Preview</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-breakdown-grid">
+        <div class="modal-breakdown-cell">
+          <h4>Concept</h4>
+          <p id="modal-concept"></p>
+        </div>
+        <div class="modal-breakdown-cell">
+          <h4>Editing Rhythm</h4>
+          <p id="modal-rhythm"></p>
+        </div>
+        <div class="modal-breakdown-cell">
+          <h4>Color &amp; Sound</h4>
+          <p id="modal-colorsound"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="js/portfolio-data.js"></script>
+  <script defer src="js/cinema-preview.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
