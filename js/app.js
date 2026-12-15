@@ -4,6 +4,11 @@ const CinemaPreviewEngine = window.CinemaPreviewEngine;
 const previewEngine = new CinemaPreviewEngine();
 const localVideoOverrides = new Map(); // Allows testing local .mp4 files immediately in-browser
 
+function withIosPosterFrame(src) {
+  if (!src || src.startsWith("blob:") || src.includes("#")) return src;
+  return `${src}#t=0.001`;
+}
+
 const ICONS = {
   instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`,
   aperture: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m14.31 8 5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16 3.95 6.06M14.31 16H2.83m13.79-4-5.74 9.94"/></svg>`,
@@ -382,7 +387,7 @@ function renderWorkGrid() {
         <div class="work-media-shell">
           <div class="work-media-frame" role="button" tabindex="0" aria-label="Open ${item.title}">
             <canvas class="work-canvas" data-work-id="${item.id}"></canvas>
-            <video class="work-video" muted loop playsinline preload="metadata" ${item.videoSrc ? `src="${item.videoSrc}"` : ""}></video>
+            <video class="work-video" muted loop playsinline webkit-playsinline preload="metadata" ${item.videoSrc ? `src="${withIosPosterFrame(item.videoSrc)}"` : ""}></video>
             <div class="work-media-overlay">
               <div class="work-overlay-top">
                 <span class="work-badge">
@@ -467,8 +472,9 @@ function renderWorkGrid() {
       card.classList.add("is-playing");
       const activeSrc = localVideoOverrides.get(id) || item?.videoSrc;
       if (activeSrc && video) {
-        if (!video.src || video.src !== activeSrc) {
-          video.src = activeSrc;
+        const expectedSrc = withIosPosterFrame(activeSrc);
+        if (video.getAttribute("src") !== expectedSrc) {
+          video.setAttribute("src", expectedSrc);
         }
         card.classList.add("has-video");
         video.play().catch(() => {});

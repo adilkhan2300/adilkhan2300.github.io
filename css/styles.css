@@ -58,8 +58,13 @@ html {
   background-color: var(--bg-obsidian);
   color: var(--text-cream);
   font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -68,6 +73,8 @@ body {
   color: var(--text-cream);
   line-height: 1.6;
   overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   position: relative;
 }
 
@@ -81,20 +88,17 @@ img, video, canvas, svg {
   max-width: 100%;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, input, textarea, select {
-  font-family: inherit;
-  color: inherit;
-}
-
 button {
   background: none;
   border: none;
   cursor: pointer;
+  touch-action: manipulation;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
 }
 
 :focus-visible {
@@ -241,17 +245,19 @@ button {
   left: 0;
   right: 0;
   z-index: 60;
-  padding-block: 1.1rem;
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-bottom: 0.95rem;
   transition: background-color var(--transition-fast), border-color var(--transition-fast), backdrop-filter var(--transition-fast), padding var(--transition-fast);
   border-bottom: 1px solid transparent;
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(11, 11, 13, 0.84);
+  background-color: rgba(11, 11, 13, 0.86);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom-color: var(--border-subtle);
-  padding-block: 0.85rem;
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+  padding-bottom: 0.75rem;
 }
 
 .header-inner {
@@ -344,16 +350,16 @@ button {
 }
 
 .btn-reel-mini {
-  display: none;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 1rem;
+  gap: 0.45rem;
+  padding: 0.45rem 0.82rem;
   border-radius: 999px;
   border: 1px solid var(--border-hover);
   background: rgba(245, 242, 235, 0.04);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-cream);
   transition: all var(--transition-fast);
@@ -1788,7 +1794,10 @@ button {
   border: 1px solid var(--border-subtle);
   background: rgba(11, 11, 13, 0.72);
   color: var(--text-cream);
-  font-size: 0.94rem;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-appearance: none;
+  appearance: none;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
@@ -2018,5 +2027,271 @@ textarea.input-control {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ==========================================================================
+   MOBILE & IPHONE / IOS SAFARI OPTIMIZATIONS
+   ========================================================================== */
+.hero-copy-col,
+.hero-visual-col {
+  min-width: 0;
+}
+
+.timeline-track {
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-inline: 0.5rem;
+}
+
+.modal-dialog {
+  max-height: 90dvh;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.mobile-drawer {
+  padding-top: max(2rem, env(safe-area-inset-top));
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+}
+
+.mobile-drawer-close {
+  top: max(1.1rem, env(safe-area-inset-top));
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .timeline-scrubber {
+    height: 6px;
+    touch-action: pan-x;
+  }
+  .timeline-scrubber::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+  .timeline-scrubber::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --gutter: 1rem;
+    --section-pad: 3.5rem;
+  }
+
+  .hero {
+    min-height: 100dvh;
+    padding-top: calc(5.25rem + env(safe-area-inset-top));
+    padding-bottom: 2.25rem;
+  }
+
+  .viewfinder-frame {
+    padding: 1.15rem;
+    border-radius: var(--radius-md);
+  }
+
+  .hero-top-telemetry {
+    margin-bottom: 1.15rem;
+    gap: 0.45rem;
+    font-size: 0.65rem;
+  }
+
+  .hero-telemetry-right {
+    gap: 0.75rem;
+  }
+
+  .hero-grid {
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.2rem, 10.5vw, 3rem);
+    max-width: 100%;
+    margin-bottom: 0.9rem;
+  }
+
+  .hero-subheadline {
+    font-size: 0.96rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-cta-row {
+    gap: 0.75rem;
+  }
+
+  .hero-cta-row .btn {
+    flex: 1 1 calc(50% - 0.4rem);
+    min-width: 145px;
+    padding: 0.85rem 1rem;
+    font-size: 0.86rem;
+  }
+
+  .soundtrack-card {
+    padding: 0.65rem;
+  }
+
+  .hero-bottom-bar {
+    padding-top: 1.25rem;
+    gap: 1rem;
+  }
+
+  .social-strip {
+    gap: 0.5rem;
+  }
+
+  .social-pill {
+    font-size: 0.78rem;
+    padding: 0.42rem 0.75rem;
+  }
+
+  .hero-metrics {
+    gap: 0.65rem 1rem;
+    font-size: 0.7rem;
+  }
+
+  /* Timeline on iPhone */
+  .journey-controls {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .chapter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    padding-bottom: 0.2rem;
+  }
+
+  .chapter-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chapter-pill {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.78rem;
+  }
+
+  .chapter-card {
+    flex: 0 0 85%;
+    padding: 1.4rem;
+    gap: 1.15rem;
+  }
+
+  .chapter-top {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .chapter-title {
+    font-size: 1.55rem;
+  }
+
+  /* Featured Work on iPhone */
+  .filter-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.25rem;
+  }
+
+  .filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.82rem;
+  }
+
+  .work-card[data-aspect="9:16"] .work-media-frame {
+    max-width: min(100%, 290px);
+  }
+
+  .work-body {
+    padding: 1.15rem;
+  }
+
+  .work-title {
+    font-size: 1.42rem;
+  }
+
+  .breakdown-item {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  /* Toolkit on iPhone */
+  .pillar-card {
+    padding: 1.2rem;
+  }
+
+  .pillar-head {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .pipeline-panel {
+    padding: 1.15rem;
+  }
+
+  .pipeline-step {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding: 0.9rem 1rem;
+  }
+
+  /* Contact & Footer Safe Area */
+  .direct-email-card {
+    padding: 1rem 1.1rem;
+  }
+
+  .direct-email-link {
+    font-size: 0.92rem;
+    word-break: break-word;
+  }
+
+  .collab-form {
+    padding: 1.2rem;
+  }
+
+  .form-footer .btn {
+    width: 100%;
+  }
+
+  footer.section {
+    padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+  }
+
+  /* Theater Modal on iPhone */
+  .modal-backdrop {
+    padding: max(0.6rem, env(safe-area-inset-top)) 0.6rem max(0.6rem, env(safe-area-inset-bottom));
+  }
+
+  .modal-dialog {
+    padding: 1rem;
+    gap: 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .modal-stage[data-aspect="9:16"] {
+    max-height: 54dvh;
+    width: min(100%, 300px);
+  }
+
+  .modal-controls-bar {
+    gap: 0.65rem;
+  }
+
+  .modal-drop-hint {
+    font-size: 0.68rem;
   }
 }
